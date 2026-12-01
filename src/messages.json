@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Message from User123",
+    "content": "Hey, how are you doing today?",
+    "recieved": "10 minutes ago"
+  },
+  {
+    "title": "Message from User456",
+    "content": "Don't forget about the meeting tomorrow!",
+    "recieved": "20 minutes ago"
+  },
+  {
+    "title": "Message from User789",
+    "content": "Can you send me the report by the end of the day?",
+    "recieved": "30 minutes ago"
+  },
+  {
+    "title": "Message from User321",
+    "content": "Happy birthday! Wishing you all the best!",
+    "recieved": "1 hour ago"
+  },
+  {
+    "title": "Message from User654",
+    "content": "Let's catch up sometime next week.",
+    "recieved": "2 hours ago"
+  }
+]

@@ -8,6 +8,6 @@ export const usernameValidation = z
 
 export const signUpSchema = z.object({ //z.object is used due to multiple values
   username: usernameValidation,
-  email: z.email({message: "Invalid email address"}),
+  email: z.string().email({ message: "Invalid email address" }),
   password: z.string().min(6, {message: "Password must have atleast 6 characters"}),
 });

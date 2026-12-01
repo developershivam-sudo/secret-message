@@ -1,0 +1,53 @@
+'use client'
+
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import Autoplay from "embla-carousel-autoplay"
+import messages from "@/messages.json"
+
+
+export default function Home() {
+  return (
+    <>
+      <main className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 bg-[#435b70] text-white">
+        <section className="text-center mb-8 md:mb-12">
+          <h1 className="text-3xl md:text-5xl font-bold mt-4">Dive into the World of Anonymous Conversations</h1>
+          <p className="mt-3 md:mt-4 text-base md:text-lg">Explore Mystery Message - Where your identity remains a secret.</p>
+        </section>
+        <Carousel
+          plugins={[Autoplay({ delay: 2000, }),]}
+          className="w-full max-w-[12rem] sm:max-w-xs">
+          <CarouselContent>
+            {
+              messages.map((message, index) => (
+                <CarouselItem key={index}>
+                  <div className="p-1">
+                    <Card>
+                      <CardHeader className="font-medium">
+                        {message.title}
+                      </CardHeader>
+                      <CardContent className="flex aspect-square items-center justify-center p-6">
+                        <span className="text-lg font-semibold">{message.content}</span>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CarouselItem>
+              ))
+            }
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </main>
+      <footer className="text-center">
+        ©2026 Mystery Message. All rights reserved.
+      </footer>
+    </>
+  );
+}

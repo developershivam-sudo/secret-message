@@ -1,6 +1,7 @@
 import dbConnect from "@/lib/dbConnect";
 import userModel from "@/models/user.model";
 import bcrypt from "bcrypt";
+import { SignJWT } from "jose";
 
 import { sendVerificationEmail } from "@/helpers/sendVerificationEmail";
 
@@ -73,9 +74,16 @@ export async function POST(request: Request) {
     }
     // messsage sent successfull
     if (emailResponse.success) {
+      const secret = new TextEncoder().encode(process.env.SIGNUP_SECRET);
+      const generatedToken = await new SignJWT({ username, email })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuedAt()
+        .setExpirationTime("10m") // supports numeric or string
+        .sign(secret);
       return Response.json({
         success: true,
         message: "User registered successfully. Please verify your email",
+        generatedToken
       }, { status: 201 })
     }
   } catch (error) {
