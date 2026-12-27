@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useSession, signOut } from 'next-auth/react';
 import { useTheme } from 'next-themes';
 import { User } from 'next-auth';
@@ -23,8 +24,9 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 border-b bg-background/95 px-4 shadow-sm backdrop-blur">
       <div className="container mx-auto flex min-h-[72px] items-center justify-between gap-4">
-        <Link className="text-lg font-bold tracking-tight" href="/">
-          Mystery Message
+        <Link className="flex items-center gap-2 text-lg font-bold tracking-tight" href="/">
+          <Image src="/icon.svg" alt="" aria-hidden="true" width={32} height={32} />
+          <span>Mystery Message</span>
         </Link>
         <div className="flex items-center gap-2 sm:gap-4">
           {session && (

@@ -29,6 +29,61 @@ const sampleQuestions = [
   'What is a place you would love to visit someday?',
 ]
 
+const uniqueQuestions = (questions: string[]) =>
+  Array.from(new Set(questions.map((question) => question.trim()).filter(Boolean)))
+    .slice(0, 3)
+
+function parseQuestions(text: string) {
+  const clean = text.replace(/\r/g, '').replace(/```(?:\w+)?/g, '').trim()
+  let structuredQuestions: unknown
+
+  try {
+    structuredQuestions = JSON.parse(clean)
+  } catch {
+    structuredQuestions = undefined
+  }
+
+  if (Array.isArray(structuredQuestions)) {
+    return uniqueQuestions(
+      structuredQuestions.filter(
+        (question): question is string => typeof question === 'string'
+      )
+    )
+  }
+
+  if (clean.startsWith('[')) {
+    const completeQuestions = Array.from(
+      clean.matchAll(/"(?:\\.|[^"\\])*"/g),
+      ([literal]) => {
+        try {
+          const question: unknown = JSON.parse(literal)
+          return typeof question === 'string' ? question : ''
+        } catch {
+          return ''
+        }
+      }
+    )
+
+    return uniqueQuestions(completeQuestions)
+  }
+
+  let questions = clean
+    .split(/\|{1,2}|\n+|(?=\s*\d+[.)]\s+)/)
+    .map((question) =>
+      question
+        .replace(/^\s*(?:(?:question\s*)?\d+[.)]|[-*•])\s*/i, '')
+        .replace(/^["'“]|["'”]$/g, '')
+        .trim()
+    )
+    .filter(Boolean)
+
+  if (questions.length === 1) {
+    questions = clean.match(/[^?]+\?/g)?.map((question) => question.trim()) ?? questions
+  }
+
+  return uniqueQuestions(questions)
+}
+
 export default function PublicProfilePage() {
   const params = useParams<{ username: string }>()
   const username = Array.isArray(params.username)
@@ -55,8 +110,17 @@ export default function PublicProfilePage() {
         method: 'POST',
       })
 
-      if (!response.ok || !response.body) {
-        throw new Error('Failed to generate suggestions')
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => undefined)
+        throw new Error(
+          typeof errorData?.message === 'string'
+            ? errorData.message
+            : `Failed to generate suggestions (HTTP ${response.status})`
+        )
+      }
+
+      if (!response.body) {
+        throw new Error('The suggestions response was empty')
       }
 
       const reader = response.body.getReader()
@@ -66,34 +130,35 @@ export default function PublicProfilePage() {
 
       while (true) {
         const { done, value } = await reader.read()
-        if (done) break
-
-        buffer += decoder.decode(value, { stream: true })
-        const parts = buffer.split('\n\n')
+        buffer += decoder.decode(value, { stream: !done })
+        const parts = buffer.split(/\r?\n\r?\n/)
         buffer = parts.pop() || ''
 
         for (const part of parts) {
           if (!part.startsWith('data: ')) continue
 
           const data = JSON.parse(part.slice(6))
-          if (data.content) {
-            generatedText += data.content
-            setSuggestions(
-              Array.from(
-                new Set(
-                  generatedText
-                    .split('||')
-                    .map((item) => item.replace(/^["']|["']$/g, '').trim())
-                    .filter(Boolean)
-                )
-              )
-            )
-          }
+          if (data.content) generatedText += data.content
         }
+
+        if (done) break
       }
+
+      if (buffer.startsWith('data: ')) {
+        const data = JSON.parse(buffer.slice(6))
+        if (data.content) generatedText += data.content
+      }
+
+      const parsedQuestions = parseQuestions(generatedText)
+      if (parsedQuestions.length === 0) {
+        throw new Error('Gemini did not return any suggested questions')
+      }
+      setSuggestions(parsedQuestions)
     } catch (error) {
       console.error('Error fetching suggestions', error)
-      toast.error('Could not generate suggestions')
+      toast.error(
+        error instanceof Error ? error.message : 'Could not generate suggestions'
+      )
     } finally {
       setIsSuggesting(false)
     }
@@ -201,37 +266,24 @@ export default function PublicProfilePage() {
             {isSuggesting ? 'Generating suggestions...' : 'Suggest Messages'}
           </Button>
 
-          {suggestions.length > 0 && (
-            <div className="mt-4 grid gap-3">
-              {suggestions.map((suggestion, index) => (
+          <div className="mt-4 grid gap-2">
+            <p className="text-sm font-semibold">
+              {suggestions.length > 0 ? 'AI suggestions' : 'Try a question'}
+            </p>
+            {(suggestions.length > 0 ? suggestions : sampleQuestions).map(
+              (question, index) => (
                 <button
-                  key={`${suggestion}-${index}`}
-                  type="button"
-                  onClick={() => form.setValue('content', suggestion, { shouldValidate: true })}
-                  className="w-full cursor-pointer rounded-md border px-4 py-3 text-left text-sm transition-colors hover:bg-accent"
-                >
-                  {suggestion}
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="mt-6">
-            <p className="mb-3 text-sm font-semibold">Try a question</p>
-            <div className="grid gap-2 sm:grid-cols-3">
-              {sampleQuestions.map((question) => (
-                <button
-                  key={question}
+                  key={`${question}-${index}`}
                   type="button"
                   onClick={() =>
                     form.setValue('content', question, { shouldValidate: true })
                   }
-                  className="min-h-20 cursor-pointer rounded-md border px-3 py-3 text-left text-sm transition-colors hover:bg-accent"
+                  className="w-full cursor-pointer rounded-md border px-4 py-3 text-left text-sm transition-colors hover:bg-accent"
                 >
                   {question}
                 </button>
-              ))}
-            </div>
+              )
+            )}
           </div>
         </div>
       </div>
