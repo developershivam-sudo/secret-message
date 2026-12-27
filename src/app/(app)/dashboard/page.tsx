@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { Message } from "@/models/user.model";
 import { acceptMessageSchema } from "@/schemas/acceptMsgSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -29,9 +29,12 @@ const DashboardPage = () => {
   const form = useForm({
     resolver: zodResolver(acceptMessageSchema)
   })
-  const { register, watch, setValue } = form;
+  const { register, setValue } = form;
 
-  const acceptMessages = watch('acceptMessages');
+  const acceptMessages = useWatch({
+    control: form.control,
+    name: 'acceptMessages',
+  });
 
   const fetchAcceptMessage = useCallback(async () => {
     setIsSwitchLoading(true)
@@ -71,6 +74,8 @@ const DashboardPage = () => {
 
   useEffect(() => {
     if (!session || !session.user) return;
+    // The initial fetch intentionally sets the dashboard loading state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchMessages()
     fetchAcceptMessage()
   }, [session, setValue, fetchAcceptMessage, fetchMessages])

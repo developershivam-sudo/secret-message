@@ -16,7 +16,7 @@ async function dbConnect(): Promise<void> {
     connection.isConnected = db.connections[0].readyState;
     console.log("DB Connected Successfully");
 
-  } catch (error) {
+  } catch {
     console.log("Database Connection Failed");
     process.exit(1);
   }

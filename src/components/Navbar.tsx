@@ -17,7 +17,9 @@ const Navbar = () => {
   const user: User = session?.user as User;
   const isDark = mounted && resolvedTheme === 'dark';
 
+  // Keep the theme control disabled until client-side theme state is hydrated.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 

@@ -1,59 +1,40 @@
-import {
-  Html,
-  Head,
-  Font,
-  Preview,
-  Heading,
-  Row,
-  Section,
-  Text,
-  Button,
-} from '@react-email/components';
-
 interface VerificationEmailProps {
-  username: String;
+  username: string;
   otp: string;
 };
 
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+}
+
 export default function VerificationEmail({ username, otp }: VerificationEmailProps) {
-  return (
-    <Html lang='en' dir='ltr'>
-      <Head>
-        <title>Verification Code</title>
-        <Font
-          fontFamily='Roboto'
-          fallbackFontFamily="Verdana"
-          webFont={{
-            url: 'https://fonts.gstatic.com/s/roboto/v27/KF0mCu92Fr1Mu4mKKTU1Kg.woff2',
-            format: 'woff2',
-          }}
-          fontWeight={400}
-          fontStyle='normal'
-        />
-      </Head>
-      <Preview>Here&apos;s your verification code: {otp}</Preview>
-      <Section>
-        <Row>
-          <Heading as='h2'>Hello {username},</Heading>
-        </Row>
-        <Row>
-          <Text>Thank you for registring. please use the following verification code to complete your registration:</Text>
-        </Row>
-        <Row>
-          <Text>{otp}</Text>
-        </Row>
-        <Row>
-          <Text>If you did not request this code, please ignore this email.</Text>
-        </Row>
-        <Row>
-          <Text>
-            <Button
-              href={'http://localhost:3000/verify/${usename}'}
-              style={{ color: '#61dafb' }}
-            >Verify here</Button>
-          </Text>
-        </Row>
-      </Section>
-    </Html>
-  )
+  const safeUsername = escapeHtml(username);
+  const safeOtp = escapeHtml(otp);
+
+  return `<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title>Verification Code</title>
+  </head>
+  <body style="margin:0;padding:24px;font-family:Roboto,Verdana,sans-serif;color:#111827">
+    <div style="max-width:600px;margin:0 auto">
+      <p style="display:none">Here's your verification code: ${safeOtp}</p>
+      <h2>Hello ${safeUsername},</h2>
+      <p>Thank you for registering. Please use the following verification code to complete your registration:</p>
+      <p style="font-size:20px;font-weight:700">${safeOtp}</p>
+      <p>If you did not request this code, please ignore this email.</p>
+      <a href="http://localhost:3000/verify/\${usename}" style="color:#61dafb">Verify here</a>
+    </div>
+  </body>
+</html>`;
 }

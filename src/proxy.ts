@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { getToken } from "next-auth/jwt"
 import { jwtVerify } from "jose"
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
   const url = request.nextUrl.clone();
   const pathname = url.pathname;
@@ -23,7 +23,7 @@ export async function middleware(request: NextRequest) {
     try {
       await jwtVerify(signupToken, secret);
       return NextResponse.next();
-    } catch (error) {
+    } catch {
       url.pathname = '/sign-in';
       return NextResponse.redirect(url);
     }

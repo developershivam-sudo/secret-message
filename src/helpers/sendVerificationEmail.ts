@@ -12,7 +12,7 @@ export async function sendVerificationEmail(
       from: 'onboarding@resend.dev',
       to: email,
       subject: 'Secret Message | Verification Code',
-      react: VerificationEmail({username, otp: verifyCode}),
+      html: VerificationEmail({ username, otp: verifyCode }),
     });
 
     return { success: true, message: 'Verification email sent successfully' }
