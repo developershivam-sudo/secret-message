@@ -84,7 +84,7 @@ const SignUpPage = () => {
     <div className='flex justify-center items-center min-h-screen bg-[#435b70]'>
       <div className='w-full max-w-md space-y-8 rounded-lg bg-card p-8 text-card-foreground shadow-md'>
         <div className='text-center'>
-          <h1 className='text-4xl font-extrabold tracking-tight mb-6'>Join Mystery Message</h1>
+          <h1 className='text-4xl font-extrabold tracking-tight mb-6'>Join Secret Message</h1>
           <p className='mb-4 font-semibold text-muted-foreground'>Signup to start your anonymous adventure</p>
         </div>
 

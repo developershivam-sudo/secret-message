@@ -11,7 +11,7 @@ export async function sendVerificationEmail(
     await resend.emails.send({
       from: 'onboarding@resend.dev',
       to: email,
-      subject: 'Mystery Message | Verification Code',
+      subject: 'Secret Message | Verification Code',
       react: VerificationEmail({username, otp: verifyCode}),
     });
 

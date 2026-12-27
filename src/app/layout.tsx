@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mystery Message",
+  title: "Secret Message",
   description: "An anonymous messaging web app",
 };
 

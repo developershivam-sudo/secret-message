@@ -40,7 +40,7 @@ export default function Home() {
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm text-muted-foreground shadow-sm">
             <Sparkles className="size-4 text-primary" />
-            A little mystery makes every message better
+            A little secrecy makes every message better
           </div>
           <h1 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
             Make room for <span className="text-primary">honest</span> conversations.
@@ -136,7 +136,7 @@ export default function Home() {
       </section>
 
       <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">
-        © 2026 Mystery Message. All rights reserved.
+        © 2026 Secret Message. All rights reserved.
       </footer>
     </main>
   )

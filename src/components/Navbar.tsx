@@ -26,7 +26,7 @@ const Navbar = () => {
       <div className="container mx-auto flex min-h-[72px] items-center justify-between gap-4">
         <Link className="flex items-center gap-2 text-lg font-bold tracking-tight" href="/">
           <Image src="/icon.svg" alt="" aria-hidden="true" width={32} height={32} />
-          <span>Mystery Message</span>
+          <span>Secret Message</span>
         </Link>
         <div className="flex items-center gap-2 sm:gap-4">
           {session && (

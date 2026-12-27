@@ -18,15 +18,37 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## AI message suggestions
+## Environment variables
 
-Add your Gemini API key to `.env.local` to enable streamed AI message suggestions:
+Copy the example environment file to `.env.local`:
 
-```bash
-GEMINI_API_KEY=your-gemini-api-key
+```powershell
+Copy-Item .env.example .env.local
 ```
 
-Keep this key server-side; do not prefix it with `NEXT_PUBLIC_`.
+Or, in Bash:
+
+```bash
+cp .env.example .env.local
+```
+
+Replace the placeholder values in `.env.local` with your credentials:
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string |
+| `RESEND_API_KEY` | API key used to send verification emails |
+| `NEXTAUTH_URL` | Application URL, such as `http://localhost:3000` |
+| `NEXTAUTH_SECRET` | Secret used to sign NextAuth tokens |
+| `GEMINI_API_KEY` | Gemini API key for AI message suggestions |
+| `GEMINI_URL` | Gemini streaming endpoint and model |
+| `SIGNUP_SECRET` | Separate secret used to sign signup tokens |
+
+Generate separate values for `NEXTAUTH_SECRET` and `SIGNUP_SECRET` with
+`openssl rand -base64 32`. Get the Gemini key from
+[Google AI Studio](https://aistudio.google.com/app/apikey). Keep all credentials
+server-side, do not use a `NEXT_PUBLIC_` prefix, and do not commit `.env.local`.
+Restart the development server after changing environment variables.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
