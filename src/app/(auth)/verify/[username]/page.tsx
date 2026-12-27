@@ -49,10 +49,10 @@ const VerifyAccount = () => {
 
   return (
     <div className='flex justify-center items-center min-h-screen bg-[#435b70]'>
-      <div className='w-full max-w-md p-8 space-y-8 bg-white rounded-lg shadow-md'>
+      <div className='w-full max-w-md space-y-8 rounded-lg bg-card p-8 text-card-foreground shadow-md'>
         <div className='text-center'>
           <h1 className='text-4xl font-extrabold tracking-tight mb-6'>Verify Your Account</h1>
-          <p className='mb-4 text-blue-600'>Enter the verification code sent to your email</p>
+          <p className='mb-4 text-muted-foreground'>Enter the verification code sent to your email</p>
         </div>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">

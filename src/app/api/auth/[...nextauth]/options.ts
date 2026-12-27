@@ -11,11 +11,15 @@ export const authOptions: NextAuthOptions = {
       id: "credentials",
       name: "Credentials",
       credentials: {
-        email: { label: "Email", type: "text" },
+        identifier: { label: "Email or Username", type: "text" },
         password: { label: "Password", type: "password" }
       },
 
-      async authorize(credentials: any): Promise<any> {
+      async authorize(credentials) {
+        if (!credentials?.identifier || !credentials.password) {
+          return null
+        }
+
         await dbConnect()
         try {
           const user = await userModel.findOne({
@@ -35,13 +39,21 @@ export const authOptions: NextAuthOptions = {
 
           const isPasswordCorrect = await bcrypt.compare(credentials.password, user.password)
           if (isPasswordCorrect) {
-            return user
+            return {
+              id: user._id.toString(),
+              _id: user._id.toString(),
+              email: user.email,
+              name: user.username,
+              isVerified: user.isVerified,
+              isAcceptingMessages: user.isAcceptingMessage,
+              username: user.username,
+            }
           } else {
             throw new Error("Incorrect Password")
           }
 
-        } catch (err: any) {
-          throw new Error(err)
+        } catch (err) {
+          throw err instanceof Error ? err : new Error("Authentication failed")
         }
       }
     })

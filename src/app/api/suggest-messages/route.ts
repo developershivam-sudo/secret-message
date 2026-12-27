@@ -28,7 +28,7 @@ export async function POST(request: Request) {
           const content = chunk.choices[0]?.delta?.content || "";
 
           if (content) {
-            controller.enqueue(encoder.encode(`${JSON.stringify({ content })}\n\n`));
+            controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content })}\n\n`));
           }
         }
         controller.close();

@@ -57,10 +57,10 @@ export default function Component() {
 
   return (
     <div className='flex justify-center items-center min-h-screen bg-[#435b70]'>
-      <div className='w-full max-w-md p-8 space-y-8 bg-white rounded-lg shadow-md'>
+      <div className='w-full max-w-md space-y-8 rounded-lg bg-card p-8 text-card-foreground shadow-md'>
         <div className='text-center'>
           <h1 className='text-4xl font-extrabold tracking-tight mb-6'>Join Mystery Message</h1>
-          <p className='mb-4 text-blue-600 font-semibold'>Sign In to start your anonymous adventure</p>
+          <p className='mb-4 font-semibold text-muted-foreground'>Sign In to start your anonymous adventure</p>
         </div>
 
         <Form {...form}>
@@ -109,7 +109,7 @@ export default function Component() {
         <div className='text-center mt-4'>
           <p>
             Not a member?{' '}
-            <Link href={'/sign-up'} className='text-blue-600 text-sm font-semibold'>Sign Up</Link>
+            <Link href={'/sign-up'} className='text-primary text-sm font-semibold hover:underline'>Sign Up</Link>
           </p>
         </div>
       </div>

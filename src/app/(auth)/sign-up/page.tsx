@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Loader2 } from 'lucide-react';
 
-const page = () => {
+const SignUpPage = () => {
   const [username, setUsername] = useState('');
   const [usernameMessage, setUsernameMessage] = useState('');
   const [isCheckingUsername, setIsCheckingUsername] = useState(false);
@@ -82,10 +82,10 @@ const page = () => {
 
   return (
     <div className='flex justify-center items-center min-h-screen bg-[#435b70]'>
-      <div className='w-full max-w-md p-8 space-y-8 bg-white rounded-lg shadow-md'>
+      <div className='w-full max-w-md space-y-8 rounded-lg bg-card p-8 text-card-foreground shadow-md'>
         <div className='text-center'>
           <h1 className='text-4xl font-extrabold tracking-tight mb-6'>Join Mystery Message</h1>
-          <p className='mb-4 text-blue-600 font-semibold'>Signup to start your anonymous adventure</p>
+          <p className='mb-4 font-semibold text-muted-foreground'>Signup to start your anonymous adventure</p>
         </div>
 
         <Form {...form}>
@@ -108,7 +108,7 @@ const page = () => {
                   </FormControl>
 
                   {isCheckingUsername && <Loader2 className='animate-spin' />}
-                  <p className={`text-sm ${usernameMessage === 'Username is unique' ? 'text-green-500' : 'text-red-500'}`}>
+                  <p className={`text-sm ${usernameMessage === 'Username is unique' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
                     {usernameMessage}
                   </p>
                   <FormMessage />
@@ -156,7 +156,7 @@ const page = () => {
         <div className='text-center mt-4'>
           <p>
             Already a member?{' '}
-            <Link href={'/sign-in'} className='text-blue-600 text-sm font-semibold'>Sign in</Link>
+            <Link href={'/sign-in'} className='text-primary text-sm font-semibold hover:underline'>Sign in</Link>
           </p>
         </div>
       </div>
@@ -164,4 +164,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default SignUpPage;

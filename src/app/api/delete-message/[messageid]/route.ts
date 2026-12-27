@@ -4,8 +4,11 @@ import dbConnect from "@/lib/dbConnect";
 import userModel from "@/models/user.model";
 import { User } from "next-auth";
 
-export async function DELETE(request: Request, { params }: { params: { messageid: string } }) {
-  const messageId = params.messageid
+export async function DELETE(
+  request: Request,
+  { params }: { params: Promise<{ messageid: string }> }
+) {
+  const { messageid: messageId } = await params
   await dbConnect();
 
   const session = await getServerSession(authOptions)
@@ -21,7 +24,7 @@ export async function DELETE(request: Request, { params }: { params: { messageid
   try {
     const updateResult = await userModel.updateOne(
       { _id: user._id },
-      { $pull: { messages: { _id: messageId } } }
+      { $pull: { message: { _id: messageId } } }
     )
     if (updateResult.modifiedCount == 0) {
       return Response.json({

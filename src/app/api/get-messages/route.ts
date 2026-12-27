@@ -3,9 +3,7 @@ import { authOptions } from "../auth/[...nextauth]/options";
 import dbConnect from "@/lib/dbConnect";
 import userModel from "@/models/user.model";
 import { User } from "next-auth";
-import mongoose from "mongoose";
-
-export async function POST(request: Request) {
+export async function GET() {
   await dbConnect();
 
   const session = await getServerSession(authOptions)
@@ -18,24 +16,25 @@ export async function POST(request: Request) {
     }, { status: 401 })
   }
 
-  const userId = new mongoose.Types.ObjectId(user._id); //to convert string _id to ObjectId
+  const userId = user._id;
   try {
-    const user = await userModel.aggregate([
-      { $match: { id: userId } },
-      { $unwind: '$messages' },
-      { $sort: { '$messages.createdAt': -1 } },
-      { $group: { _id: '$_id', message: { $push: '$messages' } } },
-    ])
-    if (!user || user.length === 0) {
+    const foundUser = await userModel.findById(userId);
+    if (!foundUser) {
       return Response.json({
         success: false,
         message: "User not found"
-      }, { status: 401 })
+      }, { status: 404 })
     }
+
+    const messages = [...foundUser.message].sort(
+      (first, second) =>
+        new Date(second.createdAt).getTime() -
+        new Date(first.createdAt).getTime()
+    );
 
     return Response.json({
       success: true,
-      messages: user[0].messages
+      messages
     }, { status: 200 })
 
   } catch (error) {

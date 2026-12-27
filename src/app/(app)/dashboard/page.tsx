@@ -15,7 +15,7 @@ import { Separator } from "@/components/ui/separator";
 import { Loader2, RefreshCcw } from "lucide-react";
 import MessageCard from "@/components/MessageCard";
 
-const page = () => {
+const DashboardPage = () => {
   const [messages, setMessages] = useState<Message[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [isSwitchLoading, setIsSwitchLoading] = useState(false)
@@ -51,7 +51,7 @@ const page = () => {
     setIsLoading(true)
     setIsSwitchLoading(false)
     try {
-      const response = await axios.get<ApiResponse>('/api/accept-messages')
+      const response = await axios.get<ApiResponse>('/api/get-messages')
       setMessages(response.data.messages || [])
 
       if (refresh) {
@@ -110,7 +110,7 @@ const page = () => {
 
 
   return (
-    <div className="my-8 mx-4 md:mx-8 lg:mx-auto p-6 bg-white rounded w-full max-w-6xl">
+    <div className="my-8 mx-4 md:mx-8 lg:mx-auto w-full max-w-6xl rounded-xl bg-card p-6 text-card-foreground shadow-md">
       <h1 className="text-4xl font-bold mb-4">User Dashboard</h1>
 
       <div className="mb-4">
@@ -120,7 +120,7 @@ const page = () => {
             type="text"
             value={profileUrl}
             disabled
-            className="input input-bordered w-full p-2 mr-2 bg-gray-200"
+            className="mr-2 w-full min-w-0 rounded-md border border-input bg-muted px-3 py-2 text-foreground disabled:cursor-text disabled:opacity-100"
           />
           <Button className="cursor-pointer md:mr-4 sm:mr-2" onClick={copyToClipboard}>Copy</Button>
         </div>
@@ -154,7 +154,7 @@ const page = () => {
       </Button>
       <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
         {messages.length > 0 ? (
-          messages.map((message, index) => (
+          messages.map((message) => (
             <MessageCard
               key={`${message._id}`}
               message={message}
@@ -170,4 +170,4 @@ const page = () => {
   )
 }
 
-export default page
+export default DashboardPage
