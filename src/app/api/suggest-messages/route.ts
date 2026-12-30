@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         generationConfig: {
-          maxOutputTokens: 400,
+          maxOutputTokens: 1024,
           temperature: 0.8,
           responseMimeType: "application/json",
           responseSchema: {
